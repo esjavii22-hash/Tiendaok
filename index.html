@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: ADVANCED_MATCHING_MANUAL_PHONE_NAME_CITY | 2026-12-02 -->
 <!-- DSOK BUILD: TODAS_CATEGORIAS_AUTO + GORRAS | 2026-12-02 -->
 <!-- DSOK BUILD: VARIANTE5_CATEGORIAS_MENU_HERO_COMPACTO | 2026-11-23 -->
 <!-- DSOK BUILD: FINAL_UX_SEARCH_SIZE_RECENT_CHECKOUT_SIMPLE | 2026-11-23 -->
@@ -34,7 +35,8 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 window.DSOK_META_PIXEL_ID = '1632295294690951';
-fbq('init', window.DSOK_META_PIXEL_ID);
+window.DSOK_META_AM = window.DSOK_META_AM || {};
+fbq('init', window.DSOK_META_PIXEL_ID, window.DSOK_META_AM);
 fbq('trackSingle', window.DSOK_META_PIXEL_ID, 'PageView', {}, {eventID: 'pv-' + Date.now()});
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -2505,6 +2507,47 @@ function dsokTelefonoE164AR(valor){
   return '+' + d;
 }
 
+function dsokMetaNormalizarTexto_(valor){
+  return String(valor || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9\s]/g,'')
+    .replace(/\s+/g,' ');
+}
+
+function dsokMetaAdvancedData_(nombre, telefono, localidad){
+  const partes = dsokMetaNormalizarTexto_(nombre).split(' ').filter(Boolean);
+  const e164 = dsokTelefonoE164AR(telefono).replace(/\D/g,'');
+  const data = {};
+
+  if(e164) data.ph = e164;
+  if(partes.length) data.fn = partes[0];
+  if(partes.length > 1) data.ln = partes.slice(1).join('');
+  const ciudad = dsokMetaNormalizarTexto_(localidad).replace(/\s+/g,'');
+  if(ciudad) data.ct = ciudad;
+  data.country = 'ar';
+
+  return data;
+}
+
+function dsokMetaAplicarAdvancedMatching_(nombre, telefono, localidad){
+  try{
+    if(typeof fbq === 'undefined' || !window.DSOK_META_PIXEL_ID) return {};
+    const data = dsokMetaAdvancedData_(nombre, telefono, localidad);
+    window.DSOK_META_AM = data;
+
+    // Re-inicializa el mismo Pixel con los datos disponibles del checkout.
+    // Meta procesa/hashéa automáticamente estos valores para Advanced Matching.
+    fbq('init', window.DSOK_META_PIXEL_ID, data);
+    return data;
+  }catch(e){
+    console.warn('DSOK Meta Advanced Matching:', e);
+    return {};
+  }
+}
+
 // Captura inicial de la procedencia apenas entra a la tienda.
 dsokCapturarAtribucion();
 
@@ -3791,6 +3834,11 @@ async function confirmarPedido() {
   const direccion = document.getElementById('f-direccion').value.trim();
   const localidad = document.getElementById('f-localidad').value.trim();
   const aclaraciones = document.getElementById('f-aclaraciones').value.trim();
+
+  // Advanced Matching: usa únicamente los datos que el cliente ya cargó.
+  // No agrega campos nuevos al checkout.
+  const metaAdvancedData = dsokMetaAplicarAdvancedMatching_(nombre, telefono, localidad);
+
   const calcPedido = calcularTotalesCarrito();
   const sub = calcPedido.subtotal;
   const descuento = calcPedido.descuento;
