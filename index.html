@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: TODAS_CATEGORIAS_AUTO + GORRAS | 2026-12-02 -->
 <!-- DSOK BUILD: VARIANTE5_CATEGORIAS_MENU_HERO_COMPACTO | 2026-11-23 -->
 <!-- DSOK BUILD: FINAL_UX_SEARCH_SIZE_RECENT_CHECKOUT_SIMPLE | 2026-11-23 -->
 <!-- DSOK BUILD: CHECKOUT_FIX_V3_GA4_SAFE_REDIRECT | 2026-11-22 -->
@@ -1431,7 +1432,7 @@ body.main-menu-open{overflow:hidden;}
 .cats-visual-bar{padding-bottom:7px !important;}
 .cats-visual{
   display:grid !important;
-  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  grid-template-columns:repeat(10,minmax(0,1fr)) !important;
   gap:6px !important;
   overflow:visible !important;
 }
@@ -1441,8 +1442,8 @@ body.main-menu-open{overflow:hidden;}
   border:1px solid #393939 !important;border-radius:11px !important;box-shadow:0 5px 16px rgba(0,0,0,.18);
   transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
-.cat.cat-visual-card.cat-v5-main{grid-column:span 2;height:86px !important;min-height:86px !important;}
-.cat.cat-visual-card.cat-v5-mini{grid-column:span 1;height:82px !important;min-height:82px !important;}
+.cat.cat-visual-card.cat-v5-main{grid-column:span 5;height:86px !important;min-height:86px !important;}
+.cat.cat-visual-card.cat-v5-mini{grid-column:span 2;height:82px !important;min-height:82px !important;}
 .cat.cat-visual-card:hover{transform:translateY(-1px);border-color:#666 !important;}
 .cat.cat-visual-card.active{border:2px solid #d4ff00 !important;box-shadow:0 0 0 1px rgba(212,255,0,.16),0 7px 18px rgba(0,0,0,.25) !important;}
 .cat-thumb{position:absolute;inset:0;z-index:0;background:#171717;}
@@ -1457,7 +1458,7 @@ body.main-menu-open{overflow:hidden;}
 .catalog-scroll-anchor{height:1px;scroll-margin-top:78px;}
 
 @media(min-width:700px){
-  .cats-visual{grid-template-columns:repeat(8,minmax(0,1fr)) !important;}
+  .cats-visual{grid-template-columns:repeat(10,minmax(0,1fr)) !important;}
   .cat.cat-visual-card.cat-v5-main,.cat.cat-visual-card.cat-v5-mini{grid-column:span 2;height:120px !important;min-height:120px !important;}
   .cat-v5-mini .cat-visual-name{left:11px !important;right:35px !important;bottom:9px !important;font-size:13px !important;text-align:left !important;}
   .cat-v5-mini .cat-v5-arrow{display:flex;}
@@ -2220,7 +2221,7 @@ const LOOKS_SHEET_NAME = 'Looks'; // pestaña opcional: titulo | archivo | tipo 
 const HERO_SHEET_NAME = 'Hero'; // pestaña opcional: imagen | activo | posicion | posicion_mobile
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwhByLmKeG6Pk0XkAHqOffxDaIfLf7vVMI6eM-9hfW834uQvVQ-QM8glvVnJ754JxG2fw/exec';
 
-const CAT_ORDER = ['shorts','joggins','buzos','remeras','conjuntos','medias','boxers','bermudas','liquidacion'];
+const CAT_ORDER = ['shorts','bermudas','conjuntos','remeras','buzos','medias','boxers','joggins','gorras','liquidacion'];
 const CAT_LABELS = {
   'shorts':    '🩳 Shorts',
   'joggins':   '👖 Joggins',
@@ -2230,6 +2231,7 @@ const CAT_LABELS = {
   'conjuntos': '🧥 Conjuntos',
   'boxers':    '🩲 Boxers',
   'bermudas':  '🩳 Bermudas',
+  'gorras':    '🧢 Gorras',
   'liquidacion':'🏷️ Liquidación',
 };
 
@@ -2645,6 +2647,7 @@ function normCat(c) {
   if (c.includes('liquid')) return 'liquidacion';
   if (c.includes('boxer')) return 'boxers';
   if (c.includes('bermuda')) return 'bermudas';
+  if (c.includes('gorra') || c.includes('piluso')) return 'gorras';
   if (c.includes('joggin') || c.includes('panta')) return 'joggins';
   if (c.includes('buzo')) return 'buzos';
   if (c.includes('remera')) return 'remeras';
@@ -2669,6 +2672,7 @@ const CAT_ICONS = {
   'conjuntos': '🧥',
   'boxers': '🩲',
   'boxer': '🩲',
+  'gorras': '🧢',
   'liquidacion': '🏷️'
 };
 const CAT_SHORT = {
@@ -2682,6 +2686,7 @@ const CAT_SHORT = {
   'conjuntos': 'Conjuntos',
   'boxers': 'Boxers',
   'boxer': 'Boxers',
+  'gorras': 'Gorras',
   'liquidacion': 'Liquidación'
 };
 
@@ -2704,9 +2709,17 @@ function fotoCategoria_(cat) {
 
 function renderCats() {
   const usadas = [...new Set(todos.map(p=>p.categoria).filter(Boolean))];
-  // Variante 5: 4 tarjetas principales + 4 compactas. Liquidación queda destacada arriba.
-  const principales = ['shorts','bermudas','conjuntos','remeras','buzos','medias','boxers','joggins']
-    .filter(c=>usadas.includes(c));
+
+  // Variante 5: prioriza las categorías principales, pero NO oculta categorías nuevas.
+  // Si mañana agregás otro rubro en Google Sheets, aparece automáticamente acá.
+  const preferidas = ['shorts','bermudas','conjuntos','remeras','buzos','medias','boxers','joggins','gorras'];
+  const extras = usadas
+    .filter(c => c !== 'liquidacion' && !preferidas.includes(c))
+    .sort((a,b) => String(a).localeCompare(String(b),'es'));
+  const principales = [
+    ...preferidas.filter(c=>usadas.includes(c)),
+    ...extras
+  ];
 
   document.getElementById('cats').innerHTML = principales.map((c, idx) => {
     const cant = todos.filter(p=>p.categoria===c).length;
