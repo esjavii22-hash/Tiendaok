@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: MOBILE_V3_INLINE_CHECKOUT_PLACES -->
 <!-- DSOK BUILD: DATOS_MOBILE_V2_FOOTER_COMPACTO | 2026-12-10 -->
 <!-- DSOK BUILD: IOS_KEYBOARD_CHECKOUT_FIX | 2026-12-10 -->
 <!-- DSOK BUILD: CONFIRMACION_CLARA_WSP_CONTROL | 2026-12-10 -->
@@ -1644,89 +1645,26 @@ input[type="text"],input[type="tel"],input[type="search"],textarea{
 .footer-confirm-order:disabled{opacity:.45 !important;filter:grayscale(.2);cursor:not-allowed !important;}
 
 
-/* =========================================================
-   DSOK — FIX CHECKOUT + TECLADO MÓVIL / iPHONE
-   - El formulario se ve antes de abrir el teclado.
-   - El drawer usa la altura visible real.
-   - Mientras se escribe, el footer no tapa los campos.
-   ========================================================= */
-.drawer{
-  top:var(--dsok-vv-top, 0px) !important;
-  bottom:auto !important;
-  height:var(--dsok-vv-height, 100dvh) !important;
-  max-height:var(--dsok-vv-height, 100dvh) !important;
-}
-.drawer-body{
-  min-height:0;
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  scroll-padding-bottom:24px;
-}
-body.dsok-input-focused .drawer-ftr{
-  display:none !important;
-}
-body.dsok-input-focused .drawer-body{
-  padding-bottom:18px;
-}
-body.dsok-input-focused .checkout-benefits{
-  display:none !important;
-}
-@media(max-width:600px){
-  .envio-form{padding-bottom:28px;}
-  .form-input,.form-select{font-size:16px !important;} /* evita zoom automático de Safari */
-}
-
-
-/* =========================================================
-   DSOK — DATOS DE ENVÍO MOBILE V2
-   ========================================================= */
-
-/* En el paso de datos dejamos el footer compacto:
-   solo progreso + botón de revisar. */
-body.dsok-step-envio .drawer-ftr{
-  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)) !important;
-}
-body.dsok-step-envio .drawer-ftr .step-indicator{
-  margin-bottom:7px !important;
-}
-body.dsok-step-envio #footer-totales-row,
-body.dsok-step-envio #wsp-confianza,
-body.dsok-step-envio #wsp-note,
-body.dsok-step-envio #nota-pago,
-body.dsok-step-envio #btn-add-more{
-  display:none !important;
-}
-body.dsok-step-envio #wsp-btn{
-  display:flex !important;
-  margin:0 !important;
-  min-height:46px;
-}
-
-/* Mientras se está escribiendo, el footer desaparece SIEMPRE.
-   Esto no depende de detectar el tamaño del teclado. */
-body.dsok-input-focused .drawer-ftr{
-  display:none !important;
-}
-body.dsok-input-focused .checkout-benefits{
-  display:none !important;
-}
-body.dsok-input-focused .drawer-body{
-  padding-bottom:10px !important;
-  scroll-padding-bottom:24px !important;
-}
-
-/* El formulario aprovecha mejor el alto disponible. */
-@media(max-width:600px){
-  .envio-form{
-    padding:10px 12px 26px !important;
-  }
-  .form-group{
-    margin-bottom:10px !important;
-  }
-  .form-title{
-    margin-bottom:10px !important;
-  }
-}
+/* DSOK — checkout mobile V3: acciones en el flujo, no detrás del teclado */
+.drawer{top:var(--dsok-vv-top,0px)!important;bottom:auto!important;height:var(--dsok-vv-height,100vh)!important;max-height:var(--dsok-vv-height,100vh)!important;}
+.drawer-hdr{flex:0 0 auto;}
+.drawer-body{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding:12px;}
+.drawer:has(.envio-form.visible) .drawer-ftr,.drawer:has(.confirm-review.visible) .drawer-ftr{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));}
+.drawer:has(.envio-form.visible) .drawer-ftr > :not(.step-indicator),.drawer:has(.confirm-review.visible) .drawer-ftr > :not(.step-indicator){display:none!important;}
+.drawer:has(.envio-form.visible) .drawer-ftr .step-indicator,.drawer:has(.confirm-review.visible) .drawer-ftr .step-indicator{margin:0;}
+/* Ocultar solo el indicador de pasos al escribir; nunca los botones de acción. */
+body.dsok-input-focused .drawer-ftr{display:none!important;}
+body.dsok-input-focused .checkout-benefits{display:none!important;}
+.checkout-inline-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}
+.checkout-inline-actions .wsp-btn{display:flex;min-height:48px;margin:0;}
+.checkout-inline-actions .btn-volver{width:100%;min-height:40px;}
+.checkout-inline-actions .footer-confirm-order{width:100%;margin:0!important;}
+#autocomplete-list{position:static!important;max-height:none!important;overflow:visible!important;margin:5px 0 0;box-shadow:none!important;}
+#autocomplete-list button{width:100%;display:block;text-align:left;background:transparent;color:#f2f1ed;border:0;border-bottom:1px solid #343434;padding:12px;font:500 13px/1.4 'DM Sans',sans-serif;cursor:pointer;min-height:44px;}
+#autocomplete-list button:last-child{border-bottom:0;}
+#autocomplete-list button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+#autocomplete-list button:hover{background:#292929;}
+@media(max-width:600px){.envio-form{padding:10px 12px 16px!important;}.form-group{margin-bottom:10px!important;}.form-input,.form-select,.confirm-word-input{font-size:16px!important;}}
 
 </style>
 </head>
@@ -2205,14 +2143,14 @@ body.dsok-input-focused .drawer-body{
       <div class="form-group" style="position:relative">
         <label class="form-label">Dirección <span class="form-required">*</span></label>
         <input class="form-input" id="f-direccion" type="text" placeholder="Calle, número." autocomplete="off">
-        <div id="autocomplete-list" style="
+        <div id="autocomplete-list" aria-label="Sugerencias de dirección" style="
           display:none; position:absolute; top:100%; left:0; right:0;
           background:#1a1a1a; border:1px solid #3a3a3a; border-radius:10px;
           z-index:999; max-height:220px; overflow-y:auto; margin-top:4px;
           box-shadow:0 8px 24px rgba(0,0,0,0.5);
         "></div>
       </div>
-        <p class="form-hint">💡 Empezá a escribir tu calle y elegí la sugerencia para completar más rápido.</p>
+        <p class="form-hint" id="address-hint" aria-live="polite">💡 Escribí tu calle y elegí una sugerencia. También podés completar dirección y localidad manualmente.</p>
 
       <div class="form-group">
         <label class="form-label">Barrio / Localidad <span class="form-required">*</span></label>
@@ -2222,6 +2160,12 @@ body.dsok-input-focused .drawer-body{
       <div class="form-group">
         <label class="form-label">Aclaraciones</label>
         <input class="form-input" id="f-aclaraciones" type="text" placeholder="Opcional: piso, departamento, referencias...">
+      </div>
+      <div class="checkout-inline-actions">
+    <button class="wsp-btn" id="wsp-btn" onclick="irAConfirmacion()">
+      REVISAR PEDIDO →
+    </button>
+      <button class="btn-volver" id="btn-volver" onclick="volverCarrito()">← Volver</button>
       </div>
     </div>
 
@@ -2293,6 +2237,11 @@ body.dsok-input-focused .drawer-body{
       </div>
 
       <button class="continue-shopping-btn confirm-inline-shopping" id="btn-seguir" type="button" onclick="cerrarDrawerYSeguir()">← SEGUIR COMPRANDO</button>
+      <div class="checkout-inline-actions">
+    <button class="confirm-order-btn footer-confirm-order" id="confirm-review-btn" type="button" disabled onclick="confirmarPedido()">
+      <span>💬</span><span id="confirm-review-btn-text">CONFIRMAR PEDIDO</span>
+    </button>
+      </div>
       <p class="review-final-note">🔒 Al tocar CONFIRMAR PEDIDO, tu compra queda confirmada. Después abrimos WhatsApp con el resumen únicamente para dejar constancia y coordinar la entrega.</p>
     </div>
 
@@ -2315,17 +2264,13 @@ body.dsok-input-focused .drawer-body{
         <div class="totales-mini-sub"><span id="subtotal">$0</span> + envío <span id="envio-txt">$8.500</span></div>
         <div class="totales-mini-total" id="total-main">$8.500</div>
       </div>
-      <button class="btn-volver" id="btn-volver" onclick="volverCarrito()">← Volver</button>
+
       <button class="btn-continuar" id="btn-continuar" onclick="irAEnvio()" disabled>CONTINUAR PEDIDO →</button>
     </div>
     <button class="add-more-btn" id="btn-add-more" onclick="irAProductosDesdeCarrito()">AGREGAR ALGO MÁS 🔥</button>
     <p id="nota-pago" style="font-size:11px; color:#666; text-align:center; margin-bottom:6px; display:none;">Sin adelanto · Pagás cuando llega 🔐</p>
-    <button class="wsp-btn" id="wsp-btn" onclick="irAConfirmacion()">
-      REVISAR PEDIDO →
-    </button>
-    <button class="confirm-order-btn footer-confirm-order" id="confirm-review-btn" type="button" onclick="confirmarPedido()">
-      <span>💬</span><span id="confirm-review-btn-text">CONFIRMAR PEDIDO</span>
-    </button>
+
+
     <div id="wsp-confianza" style="display:none; background:#0a1400; border:1px solid #1e2e00; border-radius:10px; margin-bottom:8px; padding:9px 12px;">
       <p style="font-size:10px; color:#a8cc00; font-weight:700; margin-bottom:5px;">🔐 ¿Cómo funciona?</p>
       <div style="display:flex; flex-direction:column; gap:3px;">
@@ -3538,6 +3483,7 @@ function openDrawer(){
 }
 
 function cerrarDrawerYSeguir(){
+  if(dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
   document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   const drawerEl = document.getElementById('drawer');
   const overlayEl = document.getElementById('overlay');
@@ -3633,7 +3579,7 @@ function actualizarUI() {
     if(helperCard && paso===1) helperCard.style.display='block';
     if(summaryBox) summaryBox.style.display='block';
     if(addMoreBtn && paso===1) addMoreBtn.style.display='block';
-    if(seguirBtn) seguirBtn.style.display='none';
+    if(seguirBtn) seguirBtn.style.display=paso===3?'block':'none';
   } else {
     if(urgencia) urgencia.style.display='none';
     if(social) social.style.display='none';
@@ -3916,12 +3862,13 @@ function actualizarBotonConfirmacion(){
 }
 
 function irAConfirmacion(){
-  document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   if(!validarForm()){
     toast('⚠️ Completá todos los campos obligatorios');
     return;
   }
 
+  if(dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
+  document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   paso = 3;
   document.getElementById('envio-form').classList.remove('visible');
   document.getElementById('confirm-review').classList.add('visible');
@@ -3965,6 +3912,7 @@ function irAConfirmacion(){
 }
 
 function volverDatosDesdeConfirmacion(){
+  if(dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
   document.body.classList.add('dsok-step-envio');
   document.body.classList.remove('dsok-input-focused');
   paso = 2;
@@ -3998,6 +3946,7 @@ function volverDatosDesdeConfirmacion(){
 }
 
 function volverCarrito() {
+  if(dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
   document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   paso = 1;
   document.getElementById('drawer-items').style.display = 'block';
@@ -4282,6 +4231,7 @@ async function confirmarPedido() {
 function toggleDrawer() {
   const drawerEl = document.getElementById('drawer');
   const opening = !drawerEl.classList.contains('open');
+  if(!opening && dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
   drawerEl.classList.toggle('open');
   document.getElementById('overlay').classList.toggle('open');
   actualizarUI();
@@ -4401,97 +4351,71 @@ document.getElementById('f-zona')?.addEventListener('change', actualizarUI);
 // AUTOCOMPLETE DIRECCIONES — Google Places (carga segura)
 async function initAutocomplete() {
   const input = document.getElementById('f-direccion');
-  const list  = document.getElementById('autocomplete-list');
-  if (!input || !list || !window.google?.maps) return;
-
+  const list = document.getElementById('autocomplete-list');
+  const hint = document.getElementById('address-hint');
+  if (!input || !list || !window.google?.maps || input.dataset.placesBound) return;
+  const defaultHint = '💡 Escribí tu calle y elegí una sugerencia. También podés completar dirección y localidad manualmente.';
+  const manualHint = 'No se pudieron cargar sugerencias. Podés completar tu dirección y localidad manualmente.';
   try {
-    // Carga explícita de Places para evitar condiciones de carrera.
     const { AutocompleteSuggestion, AutocompleteSessionToken } = await google.maps.importLibrary('places');
+    input.dataset.placesBound = '1';
     let sessionToken = new AutocompleteSessionToken();
-    let timer;
-
-    input.addEventListener('input', function() {
+    let timer, generation = 0;
+    const close = () => { generation++; clearTimeout(timer); list.replaceChildren(); list.style.display = 'none'; };
+    function buscar() {
       clearTimeout(timer);
-      const val = this.value.trim();
-
-      if (val.length < 3) {
-        list.innerHTML = '';
-        list.style.display = 'none';
-        return;
-      }
-
+      const request = ++generation;
+      const val = input.value.trim();
+      list.replaceChildren(); list.style.display = 'none';
+      hint.textContent = defaultHint;
+      if (val.length < 3) return;
+      hint.textContent = 'Buscando direcciones…';
       timer = setTimeout(async () => {
         try {
-          const { suggestions } = await AutocompleteSuggestion.fetchAutocompleteSuggestions({
-            input: val,
-            includedRegionCodes: ['ar'],
-            sessionToken
-          });
-
-          list.innerHTML = '';
-          if (!suggestions || !suggestions.length) {
-            list.style.display = 'none';
-            return;
-          }
-
-          suggestions.forEach(s => {
-            const p = s.placePrediction;
-            if (!p) return;
-
-            const item = document.createElement('div');
-            item.textContent = p.text.toString();
-            item.style.cssText = 'padding:11px 13px; cursor:pointer; font-size:13px; color:#f2f1ed; border-bottom:1px solid #2a2a2a; transition:background 0.15s;';
-            item.addEventListener('mouseenter', () => item.style.background = '#2e2e2e');
-            item.addEventListener('mouseleave', () => item.style.background = '');
-
-            item.addEventListener('mousedown', async (e) => {
-              e.preventDefault();
-              list.style.display = 'none';
-
+          const {suggestions} = await AutocompleteSuggestion.fetchAutocompleteSuggestions({input:val,includedRegionCodes:['ar'],sessionToken});
+          if(request !== generation || input.value.trim() !== val || !document.getElementById('envio-form').classList.contains('visible')) return;
+          const predictions = (suggestions || []).map(s=>s.placePrediction).filter(Boolean);
+          hint.textContent = predictions.length ? defaultHint : 'No encontramos sugerencias. Podés escribir la dirección manualmente.';
+          for(const p of predictions) {
+            const item = document.createElement('button');
+            item.type = 'button'; item.textContent = p.text.toString();
+            item.addEventListener('mousedown', e=>e.preventDefault());
+            item.addEventListener('click', async () => {
+              close();
+              const selection = generation;
+              input.value = p.text.toString();
+              input.blur();
+              const fLoc = document.getElementById('f-localidad');
               try {
                 const place = p.toPlace();
-                await place.fetchFields({ fields: ['addressComponents', 'formattedAddress'] });
-
-                input.value = place.formattedAddress || p.text.toString();
+                await place.fetchFields({fields:['addressComponents','formattedAddress']});
+                if(selection !== generation) return;
+                input.value = place.formattedAddress || input.value;
                 const comps = place.addressComponents || [];
-                const barrio = comps.find(c => c.types.includes('neighborhood') || c.types.includes('sublocality_level_1'));
-                const localidad = comps.find(c => c.types.includes('locality'));
-                const partido = comps.find(c => c.types.includes('administrative_area_level_2'));
-                const fLoc = document.getElementById('f-localidad');
-
-                if (fLoc) {
-                  fLoc.value = barrio?.longText || localidad?.longText || partido?.longText || '';
-                  setTimeout(() => fLoc.focus(), 60);
-                }
-
-                // Cada dirección elegida inicia una nueva sesión de autocomplete.
-                sessionToken = new AutocompleteSessionToken();
-              } catch (err) {
-                console.error('DSOK Places: error al obtener datos de la dirección', err);
-                input.value = p.text.toString();
-              }
+                const barrio = comps.find(c=>c.types.includes('neighborhood')||c.types.includes('sublocality_level_1'));
+                const localidad = comps.find(c=>c.types.includes('locality'));
+                const partido = comps.find(c=>c.types.includes('administrative_area_level_2'));
+                if(fLoc) fLoc.value = barrio?.longText || localidad?.longText || partido?.longText || '';
+                hint.textContent = defaultHint;
+              } catch(err) {
+                if(selection === generation) hint.textContent = 'Dirección seleccionada. Completá la localidad manualmente.';
+                console.warn('DSOK Places: detalles no disponibles',err);
+              } finally {sessionToken = new AutocompleteSessionToken();}
             });
-
             list.appendChild(item);
-          });
-
-          list.style.display = 'block';
-        } catch (err) {
-          console.error('DSOK Places: error buscando direcciones', err);
-          list.innerHTML = '';
-          list.style.display = 'none';
+          }
+          if(predictions.length) list.style.display = 'block';
+        } catch(err) {
+          if(request !== generation) return;
+          list.replaceChildren(); list.style.display = 'none'; hint.textContent = manualHint;
+          console.warn('DSOK Places: sugerencias no disponibles',err);
         }
-      }, 280);
-    });
-
-    document.addEventListener('click', e => {
-      if (!input.contains(e.target) && !list.contains(e.target)) {
-        list.style.display = 'none';
-      }
-    });
-  } catch (err) {
-    console.error('DSOK Places: no se pudo cargar la librería Places', err);
-  }
+      },280);
+    }
+    input.addEventListener('input',buscar);
+    input.addEventListener('focus',()=>{if(input.value.trim().length>=3) buscar();});
+    document.addEventListener('click',e=>{if(!input.contains(e.target)&&!list.contains(e.target)&&list.style.display==='block') close();});
+  } catch(err) {hint.textContent = manualHint; console.warn('DSOK Places: librería no disponible',err);}
 }
 
 window.initAutocomplete = initAutocomplete;
@@ -4520,59 +4444,30 @@ window.initAutocomplete = initAutocomplete;
 });
 
 
-/* DSOK — adapta el checkout al teclado móvil real */
+/* DSOK — viewport del checkout sin ocultar sus acciones */
+function dsokCampoCheckout_(el){return !!el?.matches?.('#envio-form input,#envio-form textarea,#envio-form select,#confirm-review input');}
 function dsokActualizarViewportCheckout(){
-  const vv = window.visualViewport;
-  const h = vv ? vv.height : window.innerHeight;
-  const top = vv ? vv.offsetTop : 0;
-
-  document.documentElement.style.setProperty('--dsok-vv-height', Math.max(320, h) + 'px');
-  document.documentElement.style.setProperty('--dsok-vv-top', Math.max(0, top) + 'px');
+  const vv=window.visualViewport;
+  document.documentElement.style.setProperty('--dsok-vv-height',Math.max(1,vv?.height||window.innerHeight)+'px');
+  document.documentElement.style.setProperty('--dsok-vv-top',Math.max(0,vv?.offsetTop||0)+'px');
+  const active=document.activeElement;
+  const focused=dsokCampoCheckout_(active)&&document.getElementById('drawer').classList.contains('open')&&active.getClientRects().length>0;
+  document.body.classList.toggle('dsok-input-focused',!!focused);
 }
-
-function dsokCampoCheckout_(el){
-  return !!el && !!el.matches && el.matches(
-    '#envio-form input, #envio-form select, #envio-form textarea, #confirm-review input, #confirm-review textarea'
-  );
+function dsokAsegurarCampoVisible_(){
+  const active=document.activeElement;
+  if(!dsokCampoCheckout_(active)||!active.getClientRects().length)return;
+  const body=document.querySelector('#drawer .drawer-body');
+  const a=active.getBoundingClientRect(), b=body.getBoundingClientRect();
+  if(a.bottom>b.bottom-12) body.scrollTop+=a.bottom-b.bottom+12;
+  else if(a.top<b.top+12) body.scrollTop-=b.top+12-a.top;
 }
-
-function dsokActualizarFocoCheckout_(){
-  const activo = document.activeElement;
-  document.body.classList.toggle('dsok-input-focused', dsokCampoCheckout_(activo));
-}
-
-window.addEventListener('resize', dsokActualizarViewportCheckout, {passive:true});
-window.addEventListener('orientationchange', () => setTimeout(dsokActualizarViewportCheckout, 250), {passive:true});
-
-if(window.visualViewport){
-  window.visualViewport.addEventListener('resize', dsokActualizarViewportCheckout, {passive:true});
-  window.visualViewport.addEventListener('scroll', dsokActualizarViewportCheckout, {passive:true});
-}
-
-document.addEventListener('focusin', (e)=>{
-  if(!dsokCampoCheckout_(e.target)) return;
-
-  /* CLAVE: el foco manda. No dejamos que VisualViewport quite esta clase. */
-  document.body.classList.add('dsok-input-focused');
-
-  setTimeout(()=>{
-    dsokActualizarViewportCheckout();
-    document.body.classList.add('dsok-input-focused');
-    try{
-      e.target.scrollIntoView({behavior:'smooth', block:'center', inline:'nearest'});
-    }catch(_){}
-  }, 220);
-});
-
-document.addEventListener('focusout', ()=>{
-  setTimeout(()=>{
-    dsokActualizarFocoCheckout_();
-    dsokActualizarViewportCheckout();
-  }, 180);
-});
-
+window.addEventListener('resize',()=>{dsokActualizarViewportCheckout();dsokAsegurarCampoVisible_();},{passive:true});
+window.visualViewport?.addEventListener('resize',()=>{dsokActualizarViewportCheckout();dsokAsegurarCampoVisible_();},{passive:true});
+window.visualViewport?.addEventListener('scroll',dsokActualizarViewportCheckout,{passive:true});
+document.addEventListener('focusin',()=>{dsokActualizarViewportCheckout();requestAnimationFrame(dsokAsegurarCampoVisible_);});
+document.addEventListener('focusout',()=>{setTimeout(dsokActualizarViewportCheckout,0);});
 dsokActualizarViewportCheckout();
-dsokActualizarFocoCheckout_();
 
 init();
 </script>
