@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: IOS_KEYBOARD_CHECKOUT_FIX | 2026-12-10 -->
 <!-- DSOK BUILD: CONFIRMACION_CLARA_WSP_CONTROL | 2026-12-10 -->
 <!-- DSOK BUILD: CONFIRMACION_ESCRITA + LTR_FIX | 2026-12-09 -->
 <!-- DSOK BUILD: ADVANCED_MATCHING_MANUAL_PHONE_NAME_CITY | 2026-12-02 -->
@@ -1640,6 +1641,39 @@ input[type="text"],input[type="tel"],input[type="search"],textarea{
   unicode-bidi:plaintext !important;
 }
 .footer-confirm-order:disabled{opacity:.45 !important;filter:grayscale(.2);cursor:not-allowed !important;}
+
+
+/* =========================================================
+   DSOK — FIX CHECKOUT + TECLADO MÓVIL / iPHONE
+   - El formulario se ve antes de abrir el teclado.
+   - El drawer usa la altura visible real.
+   - Mientras se escribe, el footer no tapa los campos.
+   ========================================================= */
+.drawer{
+  top:var(--dsok-vv-top, 0px) !important;
+  bottom:auto !important;
+  height:var(--dsok-vv-height, 100dvh) !important;
+  max-height:var(--dsok-vv-height, 100dvh) !important;
+}
+.drawer-body{
+  min-height:0;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scroll-padding-bottom:24px;
+}
+body.dsok-keyboard-open .drawer-ftr{
+  display:none !important;
+}
+body.dsok-keyboard-open .drawer-body{
+  padding-bottom:18px;
+}
+body.dsok-keyboard-open .checkout-benefits{
+  display:none !important;
+}
+@media(max-width:600px){
+  .envio-form{padding-bottom:28px;}
+  .form-input,.form-select{font-size:16px !important;} /* evita zoom automático de Safari */
+}
 
 </style>
 </head>
@@ -3657,10 +3691,11 @@ function irAEnvioReal() {
       items:carrito.map(i=>({item_name:i.nombre,item_category:i.categoria||'',item_variant:i.talle,price:Number(i.precio),quantity:1}))
     });
   }
-  // Scroll al top del drawer para ver el formulario desde arriba
+  // Mostramos el formulario completo primero.
+  // No hacemos autofocus: en iPhone eso abría el teclado inmediatamente y tapaba la pantalla.
   setTimeout(() => {
-    document.getElementById('drawer').querySelector('.drawer-body').scrollTop = 0;
-    document.getElementById('f-nombre').focus();
+    const body = document.getElementById('drawer')?.querySelector('.drawer-body');
+    if(body) body.scrollTop = 0;
   }, 100);
 }
 
@@ -4423,6 +4458,60 @@ window.initAutocomplete = initAutocomplete;
     }
   });
 });
+
+
+/* DSOK — adapta el checkout al teclado móvil real */
+function dsokActualizarViewportCheckout(){
+  const vv = window.visualViewport;
+  const h = vv ? vv.height : window.innerHeight;
+  const top = vv ? vv.offsetTop : 0;
+
+  document.documentElement.style.setProperty('--dsok-vv-height', Math.max(320, h) + 'px');
+  document.documentElement.style.setProperty('--dsok-vv-top', Math.max(0, top) + 'px');
+
+  const diferencia = Math.max(0, window.innerHeight - h);
+  const tecladoAbierto = diferencia > 140;
+  document.body.classList.toggle('dsok-keyboard-open', tecladoAbierto);
+}
+
+function dsokCampoCheckout_(el){
+  return !!el && (
+    el.matches?.('#envio-form input, #envio-form select, #confirm-review input, #confirm-review textarea')
+  );
+}
+
+window.addEventListener('resize', dsokActualizarViewportCheckout, {passive:true});
+window.addEventListener('orientationchange', () => setTimeout(dsokActualizarViewportCheckout, 250), {passive:true});
+
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', dsokActualizarViewportCheckout, {passive:true});
+  window.visualViewport.addEventListener('scroll', dsokActualizarViewportCheckout, {passive:true});
+}
+
+document.addEventListener('focusin', (e)=>{
+  if(!dsokCampoCheckout_(e.target)) return;
+  // Respuesta inmediata mientras Safari termina de calcular visualViewport.
+  document.body.classList.add('dsok-keyboard-open');
+  setTimeout(()=>{
+    dsokActualizarViewportCheckout();
+    try{
+      e.target.scrollIntoView({behavior:'smooth', block:'center'});
+    }catch(_){}
+  }, 280);
+});
+
+document.addEventListener('focusout', (e)=>{
+  if(!dsokCampoCheckout_(e.target)) return;
+  setTimeout(()=>{
+    const activo = document.activeElement;
+    if(!dsokCampoCheckout_(activo)){
+      document.body.classList.remove('dsok-keyboard-open');
+      dsokActualizarViewportCheckout();
+    }
+  }, 220);
+});
+
+dsokActualizarViewportCheckout();
 
 init();
 </script>
