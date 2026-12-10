@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: DATOS_MOBILE_V2_FOOTER_COMPACTO | 2026-12-10 -->
 <!-- DSOK BUILD: IOS_KEYBOARD_CHECKOUT_FIX | 2026-12-10 -->
 <!-- DSOK BUILD: CONFIRMACION_CLARA_WSP_CONTROL | 2026-12-10 -->
 <!-- DSOK BUILD: CONFIRMACION_ESCRITA + LTR_FIX | 2026-12-09 -->
@@ -1661,18 +1662,70 @@ input[type="text"],input[type="tel"],input[type="search"],textarea{
   -webkit-overflow-scrolling:touch;
   scroll-padding-bottom:24px;
 }
-body.dsok-keyboard-open .drawer-ftr{
+body.dsok-input-focused .drawer-ftr{
   display:none !important;
 }
-body.dsok-keyboard-open .drawer-body{
+body.dsok-input-focused .drawer-body{
   padding-bottom:18px;
 }
-body.dsok-keyboard-open .checkout-benefits{
+body.dsok-input-focused .checkout-benefits{
   display:none !important;
 }
 @media(max-width:600px){
   .envio-form{padding-bottom:28px;}
   .form-input,.form-select{font-size:16px !important;} /* evita zoom automático de Safari */
+}
+
+
+/* =========================================================
+   DSOK — DATOS DE ENVÍO MOBILE V2
+   ========================================================= */
+
+/* En el paso de datos dejamos el footer compacto:
+   solo progreso + botón de revisar. */
+body.dsok-step-envio .drawer-ftr{
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px)) !important;
+}
+body.dsok-step-envio .drawer-ftr .step-indicator{
+  margin-bottom:7px !important;
+}
+body.dsok-step-envio #footer-totales-row,
+body.dsok-step-envio #wsp-confianza,
+body.dsok-step-envio #wsp-note,
+body.dsok-step-envio #nota-pago,
+body.dsok-step-envio #btn-add-more{
+  display:none !important;
+}
+body.dsok-step-envio #wsp-btn{
+  display:flex !important;
+  margin:0 !important;
+  min-height:46px;
+}
+
+/* Mientras se está escribiendo, el footer desaparece SIEMPRE.
+   Esto no depende de detectar el tamaño del teclado. */
+body.dsok-input-focused .drawer-ftr{
+  display:none !important;
+}
+body.dsok-input-focused .checkout-benefits{
+  display:none !important;
+}
+body.dsok-input-focused .drawer-body{
+  padding-bottom:10px !important;
+  scroll-padding-bottom:24px !important;
+}
+
+/* El formulario aprovecha mejor el alto disponible. */
+@media(max-width:600px){
+  .envio-form{
+    padding:10px 12px 26px !important;
+  }
+  .form-group{
+    margin-bottom:10px !important;
+  }
+  .form-title{
+    margin-bottom:10px !important;
+  }
 }
 
 </style>
@@ -3485,6 +3538,7 @@ function openDrawer(){
 }
 
 function cerrarDrawerYSeguir(){
+  document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   const drawerEl = document.getElementById('drawer');
   const overlayEl = document.getElementById('overlay');
   drawerEl.classList.remove('open');
@@ -3659,6 +3713,8 @@ function irAEnvio() {
 
 function irAEnvioReal() {
   paso = 2;
+  document.body.classList.add('dsok-step-envio');
+  document.body.classList.remove('dsok-input-focused');
   document.getElementById('drawer-items').style.display = 'none';
   document.getElementById('confirm-review').classList.remove('visible');
   document.getElementById('envio-form').classList.add('visible');
@@ -3675,7 +3731,7 @@ function irAEnvioReal() {
   document.getElementById('step1').classList.add('done');
   document.getElementById('step2').classList.add('active');
   document.getElementById('step3').classList.remove('active');
-  document.getElementById('wsp-confianza').style.display = 'block';
+  document.getElementById('wsp-confianza').style.display = 'none';
   document.getElementById('nota-pago').style.display = 'none';
   document.getElementById('cart-helper-card').style.display = 'none';
   document.getElementById('cart-summary-box').style.display = 'none';
@@ -3860,6 +3916,7 @@ function actualizarBotonConfirmacion(){
 }
 
 function irAConfirmacion(){
+  document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   if(!validarForm()){
     toast('⚠️ Completá todos los campos obligatorios');
     return;
@@ -3908,6 +3965,8 @@ function irAConfirmacion(){
 }
 
 function volverDatosDesdeConfirmacion(){
+  document.body.classList.add('dsok-step-envio');
+  document.body.classList.remove('dsok-input-focused');
   paso = 2;
   document.getElementById('confirm-review').classList.remove('visible');
   document.getElementById('envio-form').classList.add('visible');
@@ -3939,6 +3998,7 @@ function volverDatosDesdeConfirmacion(){
 }
 
 function volverCarrito() {
+  document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   paso = 1;
   document.getElementById('drawer-items').style.display = 'block';
   document.getElementById('envio-form').classList.remove('visible');
@@ -4468,16 +4528,17 @@ function dsokActualizarViewportCheckout(){
 
   document.documentElement.style.setProperty('--dsok-vv-height', Math.max(320, h) + 'px');
   document.documentElement.style.setProperty('--dsok-vv-top', Math.max(0, top) + 'px');
-
-  const diferencia = Math.max(0, window.innerHeight - h);
-  const tecladoAbierto = diferencia > 140;
-  document.body.classList.toggle('dsok-keyboard-open', tecladoAbierto);
 }
 
 function dsokCampoCheckout_(el){
-  return !!el && (
-    el.matches?.('#envio-form input, #envio-form select, #confirm-review input, #confirm-review textarea')
+  return !!el && !!el.matches && el.matches(
+    '#envio-form input, #envio-form select, #envio-form textarea, #confirm-review input, #confirm-review textarea'
   );
+}
+
+function dsokActualizarFocoCheckout_(){
+  const activo = document.activeElement;
+  document.body.classList.toggle('dsok-input-focused', dsokCampoCheckout_(activo));
 }
 
 window.addEventListener('resize', dsokActualizarViewportCheckout, {passive:true});
@@ -4490,28 +4551,28 @@ if(window.visualViewport){
 
 document.addEventListener('focusin', (e)=>{
   if(!dsokCampoCheckout_(e.target)) return;
-  // Respuesta inmediata mientras Safari termina de calcular visualViewport.
-  document.body.classList.add('dsok-keyboard-open');
+
+  /* CLAVE: el foco manda. No dejamos que VisualViewport quite esta clase. */
+  document.body.classList.add('dsok-input-focused');
+
   setTimeout(()=>{
     dsokActualizarViewportCheckout();
+    document.body.classList.add('dsok-input-focused');
     try{
-      e.target.scrollIntoView({behavior:'smooth', block:'center'});
+      e.target.scrollIntoView({behavior:'smooth', block:'center', inline:'nearest'});
     }catch(_){}
-  }, 280);
-});
-
-document.addEventListener('focusout', (e)=>{
-  if(!dsokCampoCheckout_(e.target)) return;
-  setTimeout(()=>{
-    const activo = document.activeElement;
-    if(!dsokCampoCheckout_(activo)){
-      document.body.classList.remove('dsok-keyboard-open');
-      dsokActualizarViewportCheckout();
-    }
   }, 220);
 });
 
+document.addEventListener('focusout', ()=>{
+  setTimeout(()=>{
+    dsokActualizarFocoCheckout_();
+    dsokActualizarViewportCheckout();
+  }, 180);
+});
+
 dsokActualizarViewportCheckout();
+dsokActualizarFocoCheckout_();
 
 init();
 </script>
