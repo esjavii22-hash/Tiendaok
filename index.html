@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: CONFIRMACION_ESCRITA + LTR_FIX | 2026-12-09 -->
 <!-- DSOK BUILD: ADVANCED_MATCHING_MANUAL_PHONE_NAME_CITY | 2026-12-02 -->
 <!-- DSOK BUILD: TODAS_CATEGORIAS_AUTO + GORRAS | 2026-12-02 -->
 <!-- DSOK BUILD: VARIANTE5_CATEGORIAS_MENU_HERO_COMPACTO | 2026-11-23 -->
@@ -1596,6 +1597,49 @@ body.main-menu-open{overflow:hidden;}
   .recent-card{flex-basis:145px;}
 }
 
+
+/* =========================================================
+   DSOK — CONFIRMACIÓN ACTIVA DEL PEDIDO
+   ========================================================= */
+.confirm-word-box{
+  margin:14px 0 10px;
+  padding:14px;
+  border:1px solid rgba(212,255,0,.6);
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(212,255,0,.055),rgba(212,255,0,.018));
+}
+.confirm-word-title{
+  display:flex;align-items:center;gap:9px;margin-bottom:6px;
+  color:#f1f1f1;font-size:13px;line-height:1.35;font-weight:800;
+}
+.confirm-word-title strong{
+  display:inline-block;color:#080808;background:var(--accent);
+  border-radius:6px;padding:2px 7px;font-size:13px;letter-spacing:.5px;
+}
+.confirm-word-sub{color:#8a8a8a;font-size:10.5px;line-height:1.4;margin:0 0 10px;}
+.confirm-word-input{
+  width:100%;min-height:48px;padding:12px 13px;border:1px solid #3d3d3d;
+  border-radius:10px;background:#151515;color:#fff;font:700 14px/1.2 'DM Sans',sans-serif;
+  outline:none;caret-color:var(--accent);transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+  direction:ltr !important;text-align:left !important;unicode-bidi:plaintext !important;
+}
+.confirm-word-input::placeholder{color:#686868;font-weight:500;}
+.confirm-word-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(212,255,0,.08);}
+.confirm-word-box.ok{border-color:var(--accent);background:linear-gradient(180deg,rgba(212,255,0,.09),rgba(212,255,0,.025));}
+.confirm-word-box.ok .confirm-word-input{border-color:var(--accent);}
+.confirm-word-status{min-height:15px;margin-top:6px;font-size:9.5px;font-weight:700;color:#777;}
+.confirm-word-box.ok .confirm-word-status{color:var(--accent);}
+.confirm-word-box.bad .confirm-word-status{color:#ff7676;}
+
+/* Evita escritura invertida/RTL en formularios del checkout */
+.form-input,.form-select,.store-search-input,
+input[type="text"],input[type="tel"],input[type="search"],textarea{
+  direction:ltr !important;
+  text-align:left !important;
+  unicode-bidi:plaintext !important;
+}
+.footer-confirm-order:disabled{opacity:.45 !important;filter:grayscale(.2);cursor:not-allowed !important;}
+
 </style>
 </head>
 <body>
@@ -2136,8 +2180,32 @@ body.main-menu-open{overflow:hidden;}
         <div class="review-trust-item"><b>🚚</b><span>Entrega a domicilio</span></div>
       </div>
 
+      <div class="confirm-word-box" id="confirm-word-box">
+        <div class="confirm-word-title">
+          <span aria-hidden="true">⌨️</span>
+          <span>Para confirmar tu pedido, escribí <strong>CONFIRMO</strong></span>
+        </div>
+        <p class="confirm-word-sub">Esto nos confirma que realmente querés recibir y abonar este pedido.</p>
+        <input
+          class="confirm-word-input"
+          id="confirm-word-input"
+          type="text"
+          dir="ltr"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="12"
+          placeholder="Escribí acá: CONFIRMO"
+          oninput="validarPalabraConfirmacion()"
+          onpaste="setTimeout(validarPalabraConfirmacion,0)"
+          aria-label="Escribí CONFIRMO para confirmar el pedido"
+        >
+        <div class="confirm-word-status" id="confirm-word-status">El botón se habilita cuando escribís CONFIRMO.</div>
+      </div>
+
       <button class="continue-shopping-btn confirm-inline-shopping" id="btn-seguir" type="button" onclick="cerrarDrawerYSeguir()">← SEGUIR COMPRANDO</button>
-      <p class="review-final-note">🔒 Cuando termines de revisar, confirmá el pedido desde el botón inferior.</p>
+      <p class="review-final-note">🔒 El pedido se registra únicamente después de escribir CONFIRMO y tocar el botón final.</p>
     </div>
 
     <!-- ENVIANDO -->
@@ -3693,11 +3761,64 @@ function renderConfirmacionPedido(){
   actualizarBotonConfirmacion();
 }
 
+
+function normalizarPalabraConfirmacion_(valor){
+  return String(valor || '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .toUpperCase();
+}
+
+function confirmacionPedidoValida(){
+  const input = document.getElementById('confirm-word-input');
+  return !!input && normalizarPalabraConfirmacion_(input.value) === 'CONFIRMO';
+}
+
+function validarPalabraConfirmacion(){
+  const input = document.getElementById('confirm-word-input');
+  const box = document.getElementById('confirm-word-box');
+  const status = document.getElementById('confirm-word-status');
+  if(!input) return false;
+
+  input.setAttribute('dir','ltr');
+  input.style.direction='ltr';
+  input.style.textAlign='left';
+  input.style.unicodeBidi='plaintext';
+
+  const raw = String(input.value || '');
+  const valor = normalizarPalabraConfirmacion_(raw);
+  const ok = valor === 'CONFIRMO';
+
+  if(box){
+    box.classList.toggle('ok', ok);
+    box.classList.toggle('bad', !!raw && !ok);
+  }
+  if(status){
+    status.textContent = ok
+      ? '✓ Confirmación correcta. Ya podés confirmar el pedido.'
+      : (raw ? 'Escribí exactamente CONFIRMO para continuar.' : 'El botón se habilita cuando escribís CONFIRMO.');
+  }
+
+  actualizarBotonConfirmacion();
+  return ok;
+}
+
+function resetConfirmacionEscrita(){
+  const input = document.getElementById('confirm-word-input');
+  const box = document.getElementById('confirm-word-box');
+  const status = document.getElementById('confirm-word-status');
+  if(input) input.value = '';
+  if(box) box.classList.remove('ok','bad');
+  if(status) status.textContent = 'El botón se habilita cuando escribís CONFIRMO.';
+  actualizarBotonConfirmacion();
+}
+
 function actualizarBotonConfirmacion(){
   const btn = document.getElementById('confirm-review-btn');
   const calc = calcularTotalesCarrito();
   if(!btn) return;
-  btn.disabled = !carrito.length || pedidoEnProceso;
+  btn.disabled = !carrito.length || pedidoEnProceso || !confirmacionPedidoValida();
   const txt = document.getElementById('confirm-review-btn-text');
   if(txt) txt.textContent = 'CONFIRMAR PEDIDO — $'+calc.total.toLocaleString('es-AR');
 }
@@ -3735,8 +3856,16 @@ function irAConfirmacion(){
   const benefits = document.getElementById('checkout-benefits');
   if(benefits) benefits.style.display = 'none';
 
+  resetConfirmacionEscrita();
   renderConfirmacionPedido();
   setTimeout(()=>{
+    const input = document.getElementById('confirm-word-input');
+    if(input){
+      input.setAttribute('dir','ltr');
+      input.style.direction='ltr';
+      input.style.textAlign='left';
+      input.style.unicodeBidi='plaintext';
+    }
     const body = document.getElementById('drawer')?.querySelector('.drawer-body');
     if(body) body.scrollTop = 0;
   },50);
@@ -3819,6 +3948,16 @@ async function confirmarPedido() {
     return;
   }
 
+  if (!confirmacionPedidoValida()) {
+    toast('⌨️ Para confirmar, escribí CONFIRMO');
+    const input = document.getElementById('confirm-word-input');
+    if(input){
+      input.focus();
+      try{ input.setSelectionRange(input.value.length, input.value.length); }catch(e){}
+    }
+    return;
+  }
+
   if (pedidoEnProceso) return;
   pedidoEnProceso = true;
   const btnConfirmar = document.getElementById('confirm-review-btn');
@@ -3834,6 +3973,7 @@ async function confirmarPedido() {
   const direccion = document.getElementById('f-direccion').value.trim();
   const localidad = document.getElementById('f-localidad').value.trim();
   const aclaraciones = document.getElementById('f-aclaraciones').value.trim();
+  const confirmacionCliente = normalizarPalabraConfirmacion_(document.getElementById('confirm-word-input').value);
 
   // Advanced Matching: usa únicamente los datos que el cliente ya cargó.
   // No agrega campos nuevos al checkout.
@@ -3849,6 +3989,7 @@ async function confirmarPedido() {
 
   const firmaPedido = dsokFirmaPedido({
     nombre, instagram, telefono, zona, direccion, localidad, aclaraciones,
+    confirmacion_cliente: confirmacionCliente,
     productos:carrito.map(i=>({n:i.nombre,t:i.talle,p:Number(i.precio)})),
     total:Number(total)
   });
@@ -3889,6 +4030,8 @@ async function confirmarPedido() {
     direccion,
     localidad,
     aclaraciones,
+    confirmacion_cliente: confirmacionCliente,
+    confirmacion_fecha: new Date().toISOString(),
     productos: productosStr,
     subtotal: '$'+sub.toLocaleString('es-AR'),
     descuento: descuento>0 ? '-$'+descuento.toLocaleString('es-AR') : '$0',
@@ -4254,6 +4397,16 @@ async function initAutocomplete() {
 }
 
 window.initAutocomplete = initAutocomplete;
+
+// Fuerza escritura normal de izquierda a derecha en todos los campos del checkout.
+['f-nombre','f-instagram','f-telefono','f-direccion','f-localidad','f-aclaraciones'].forEach((id)=>{
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.setAttribute('dir','ltr');
+  el.style.direction='ltr';
+  el.style.textAlign='left';
+  el.style.unicodeBidi='plaintext';
+});
 
 // Auto-avance entre campos del formulario con Enter
 ['f-nombre','f-instagram','f-telefono','f-zona','f-direccion','f-localidad'].forEach((id, i, arr) => {
