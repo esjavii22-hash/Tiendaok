@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: CATALOG_STICKY_CATEGORY_NAV | 2026-12-14 -->
 <!-- DSOK BUILD: MOBILE_V3_INLINE_CHECKOUT_PLACES -->
 <!-- DSOK BUILD: DATOS_MOBILE_V2_FOOTER_COMPACTO | 2026-12-10 -->
 <!-- DSOK BUILD: IOS_KEYBOARD_CHECKOUT_FIX | 2026-12-10 -->
@@ -1666,6 +1667,32 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
 #autocomplete-list button:hover{background:#292929;}
 @media(max-width:600px){.envio-form{padding:10px 12px 16px!important;}.form-group{margin-bottom:10px!important;}.form-input,.form-select,.confirm-word-input{font-size:16px!important;}}
 
+
+/* DSOK — barra de categorías del catálogo (independiente del checkout) */
+#dsok-catalog-nav{
+  position:-webkit-sticky;position:sticky;
+  top:var(--dsok-catalog-header-height,60px);z-index:90;
+  background:#080808;border-bottom:1px solid #242424;
+  padding:8px 12px;max-width:100%;
+}
+#dsok-catalog-nav[hidden]{display:none;}
+#dsok-catalog-nav .dsok-catalog-chips{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;max-width:1400px;margin:auto;
+}
+#dsok-catalog-nav .dsok-catalog-chips::-webkit-scrollbar{display:none;}
+#dsok-catalog-nav .dsok-catalog-chip{
+  flex:0 0 auto;white-space:nowrap;border:1px solid #292929;
+  border-radius:999px;background:#242424;color:#f2f1ed;
+  font:700 13px 'DM Sans',sans-serif;min-height:38px;padding:8px 13px;cursor:pointer;
+}
+#dsok-catalog-nav .dsok-catalog-chip.active{
+  background:var(--accent);border-color:var(--accent);color:#080808;
+}
+#dsok-catalog-nav .dsok-catalog-chip:focus-visible{outline:2px solid #fff;outline-offset:-3px;}
+#catalogo-productos{scroll-margin-top:calc(var(--dsok-catalog-header-height,60px) + var(--dsok-catalog-nav-height,55px) + 4px);}
+
 </style>
 </head>
 <body>
@@ -1870,6 +1897,9 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
   </div>
 </div>
 
+<nav id="dsok-catalog-nav" aria-label="Categorías del catálogo" hidden>
+  <div class="dsok-catalog-chips" id="dsok-catalog-chips"></div>
+</nav>
 <div id="catalogo-productos" class="catalog-scroll-anchor" aria-hidden="true"></div>
 <div id="loading" class="loading">
   Cargando productos<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>
@@ -2878,6 +2908,7 @@ function renderCats() {
 
     return `<button
       class="cat cat-visual-card ${sizeClass}"
+      data-catalog-category="${escHtml_(c)}"
       onclick="selCat('${c}',this)"
       aria-label="${name}, ${cant} productos"
       title="${name} · ${cant} productos">
@@ -2887,7 +2918,76 @@ function renderCats() {
       <span class="cat-v5-arrow" aria-hidden="true">›</span>
     </button>`;
   }).join('');
+  dsokRenderBarraCatalogo_(principales);
 }
+// Barra horizontal: mismos rubros y filtros que el catálogo original.
+function dsokMedirBarraCatalogo_(){
+  const header = document.querySelector('body > header');
+  const nav = document.getElementById('dsok-catalog-nav');
+  if(header) document.documentElement.style.setProperty('--dsok-catalog-header-height', Math.ceil(header.getBoundingClientRect().height)+'px');
+  if(nav) document.documentElement.style.setProperty('--dsok-catalog-nav-height', Math.ceil(nav.getBoundingClientRect().height)+'px');
+}
+
+function dsokRenderBarraCatalogo_(principales){
+  const nav = document.getElementById('dsok-catalog-nav');
+  const track = document.getElementById('dsok-catalog-chips');
+  if(!nav || !track) return;
+  const categorias = ['todos', ...principales];
+  if(todos.some(p=>p.categoria==='liquidacion')) categorias.push('liquidacion');
+  track.replaceChildren();
+  categorias.forEach(c=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dsok-catalog-chip';
+    btn.dataset.category = c;
+    btn.textContent = CAT_SHORT[c] || cap(c);
+    btn.addEventListener('click',()=>{
+      // Cambiar de rubro sale de una búsqueda anterior. Todos restaura el catálogo completo.
+      if(busquedaProducto) limpiarBusqueda();
+      if(c==='todos'){
+        if(talleFiltro) limpiarFiltroTalle();
+        mostrarTodos(document.querySelector('.filters-compact .filter-btn'));
+      }else{
+        const visual = c==='liquidacion' ? document.getElementById('liquidacion-feature') :
+          Array.from(document.querySelectorAll('#cats .cat')).find(b=>b.dataset.catalogCategory===c);
+        if(visual) selCat(c,visual);
+      }
+      scrollToCatalogo();
+    });
+    track.appendChild(btn);
+  });
+  nav.hidden = !todos.length;
+  dsokActualizarBarraCatalogo_();
+  dsokMedirBarraCatalogo_();
+}
+
+function dsokActualizarBarraCatalogo_(){
+  const track = document.getElementById('dsok-catalog-chips');
+  if(!track) return;
+  let selected = null;
+  track.querySelectorAll('.dsok-catalog-chip').forEach(btn=>{
+    const active = btn.dataset.category===catActual;
+    btn.classList.toggle('active',active);
+    btn.setAttribute('aria-pressed',String(active));
+    if(active) selected=btn;
+  });
+  // Solo desplaza la fila horizontal, nunca la página ni el checkout.
+  if(selected && track.clientWidth){
+    const r=selected.getBoundingClientRect(), t=track.getBoundingClientRect();
+    if(r.left<t.left) track.scrollLeft-=t.left-r.left;
+    else if(r.right>t.right) track.scrollLeft+=r.right-t.right;
+  }
+}
+
+window.addEventListener('resize',dsokMedirBarraCatalogo_,{passive:true});
+if(typeof ResizeObserver!=='undefined'){
+  const dsokCatalogResizeObserver = new ResizeObserver(dsokMedirBarraCatalogo_);
+  const header = document.querySelector('body > header');
+  const nav = document.getElementById('dsok-catalog-nav');
+  if(header) dsokCatalogResizeObserver.observe(header);
+  if(nav) dsokCatalogResizeObserver.observe(nav);
+}
+
 function mostrarTodos(btn){
   catActual='todos';
   extraFiltro='todos';
@@ -3103,6 +3203,7 @@ function getFiltrados() {
 }
 
 function renderProductos() {
+  dsokActualizarBarraCatalogo_();
   const filtrados = getFiltrados();
   const el = document.getElementById('contenido');
   const titulo = busquedaProducto
