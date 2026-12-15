@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- DSOK BUILD: CHECKOUT_DIRECTO_RECUERDO_EXPRESS | 2026-12-14 -->
+<!-- DSOK BUILD: GA4_CHECKOUT_DIAGNOSTICO | 2026-12-14 -->
 <!-- DSOK BUILD: CATALOG_STICKY_CATEGORY_NAV | 2026-12-14 -->
 <!-- DSOK BUILD: MOBILE_V3_INLINE_CHECKOUT_PLACES -->
 <!-- DSOK BUILD: DATOS_MOBILE_V2_FOOTER_COMPACTO | 2026-12-10 -->
@@ -1693,6 +1695,40 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
 #dsok-catalog-nav .dsok-catalog-chip:focus-visible{outline:2px solid #fff;outline-offset:-3px;}
 #catalogo-productos{scroll-margin-top:calc(var(--dsok-catalog-header-height,60px) + var(--dsok-catalog-nav-height,55px) + 4px);}
 
+
+/* Checkout directo: una sola superficie desplazable, sin barra inferior fija. */
+.drawer.dsok-one-page .drawer-ftr,.drawer.dsok-one-page #checkout-benefits,.drawer.dsok-one-page #cart-summary-box,.drawer.dsok-one-page #cart-helper-card,.drawer.dsok-one-page #dsok-cart-recs{display:none!important;}
+.drawer.dsok-one-page .drawer-hdr{padding:11px 14px;}
+.drawer.dsok-one-page .drawer-body{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+.drawer.dsok-one-page #envio-form{padding-top:8px!important;padding-bottom:0!important;}
+.drawer.dsok-one-page #confirm-review{padding-top:0;padding-bottom:12px;}
+.drawer.dsok-one-page #confirm-review .review-trust{display:none;}
+.drawer.dsok-one-page #btn-volver,.drawer.dsok-one-page #wsp-btn{display:none!important;}
+#dsok-order-top{display:none;padding:12px 12px 0;}
+.drawer.dsok-one-page #dsok-order-top{display:block;}
+#dsok-order-top details summary{cursor:pointer;font-size:12px;color:#ddd;padding:6px 0;}
+#dsok-order-top .review-total-row.final strong{font-size:24px;}
+#dsok-remember-row{display:flex;align-items:flex-start;gap:9px;color:#e2e2e2;font-size:12px;line-height:1.4;padding:10px 0;cursor:pointer;}
+#dsok-remember-row input{width:19px;height:19px;flex:0 0 19px;accent-color:var(--accent);}
+#dsok-remember-note{font-size:11px;color:#a0a0a0;line-height:1.4;margin-bottom:12px;}
+#dsok-saved-banner{background:#151d08;border:1px solid #46571b;border-radius:9px;padding:10px;margin:0 0 12px;font-size:12px;color:#d9e5b8;}
+#dsok-saved-banner button{background:none;color:var(--accent);border:0;text-decoration:underline;padding:6px 0;cursor:pointer;font:inherit;}
+#dsok-cart-recs{display:none;margin:8px 12px 14px;}
+#dsok-cart-recs h3{font-size:13px;margin:0 0 3px;}
+#dsok-cart-recs p.dsok-recs-note{font-size:11px;color:#aaa;margin:0 0 8px;}
+#dsok-cart-recs-track{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;}
+#dsok-cart-recs-track .upsell-card{flex:0 0 142px;display:flex;flex-direction:column;align-items:stretch;gap:6px;}
+#dsok-cart-recs-track .upsell-img{width:100%;height:auto;aspect-ratio:4/3;}
+#dsok-cart-recs-track .upsell-add{min-height:34px;}
+#dsok-cart-recs-track .upsell-sel{min-height:34px;font-size:11px;}
+#drawer:not(.dsok-one-page) #promo-lines,#drawer:not(.dsok-one-page) #cart-helper-price,#drawer:not(.dsok-one-page) #cart-helper-saving,#drawer:not(.dsok-one-page) #cart-helper-missing{display:none!important;}
+#drawer:not(.dsok-one-page) .drawer-ftr{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));}
+#drawer:not(.dsok-one-page) .drawer-ftr .step-indicator,#drawer:not(.dsok-one-page) #wsp-note,#drawer:not(.dsok-one-page) #nota-pago{display:none!important;}
+#drawer:not(.dsok-one-page) #btn-add-more{margin:4px 0 0;padding:9px;}
+.card .dsok-express-btn,.hc-card .dsok-express-btn{display:block;width:100%;min-height:34px;border:0;background:var(--accent);color:#080808;font:800 10px 'DM Sans',sans-serif;border-radius:5px;margin-top:5px;cursor:pointer;}
+.card .dsok-express-btn:disabled,.hc-card .dsok-express-btn:disabled{opacity:.4;cursor:not-allowed;}
+@media(max-width:600px){#dsok-remember-row input{width:20px;height:20px;}.drawer.dsok-one-page .form-input,.drawer.dsok-one-page .form-select,.drawer.dsok-one-page .confirm-word-input{font-size:16px!important;}}
+
 </style>
 </head>
 <body>
@@ -2062,7 +2098,7 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
       <h4 class="tf-h">Entrega</h4>
       <p class="tf-p">Los tiempos de entrega son estimativos. DSOK no se responsabiliza por demoras externas una vez despachado el pedido.</p>
       <h4 class="tf-h">Privacidad de datos</h4>
-      <p class="tf-p">Tus datos personales son usados exclusivamente para gestionar tu pedido y no se comparten con terceros.</p>
+      <p class="tf-p">Los datos de entrega se usan para gestionar tu pedido. Si elegís recordar tus datos, se guardan en este navegador hasta 90 días y podés borrarlos desde el formulario.</p>
       <h4 class="tf-h">Devoluciones</h4>
       <p class="tf-p">No realizamos devoluciones de dinero. Solo aceptamos cambios de talle dentro de las 48hs con producto sin uso y con etiquetas.</p>
     </div>
@@ -2138,9 +2174,27 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
     </div>
     <div class="cart-summary-box" id="cart-summary-box"></div>
 
+    <section id="dsok-cart-recs" aria-label="Recomendaciones opcionales"><h3>Combiná y ahorrá</h3><p class="dsok-recs-note">Opcional · del mismo rubro</p><div id="dsok-cart-recs-track"></div></section>
+    <div id="dsok-order-top">
+      <div class="review-card">
+        <div class="review-card-head">
+          <span class="review-card-title" id="review-products-title">PRODUCTOS</span>
+          <button class="review-edit" type="button" onclick="volverCarrito()">Editar</button>
+        </div>
+        <details id="dsok-order-detail"><summary>Ver prendas y talles</summary><div class="review-products" id="review-products"></div></details>
+        <div class="review-totals">
+          <div class="review-total-row"><span>Subtotal</span><strong id="review-subtotal">$0</strong></div>
+          <div class="review-total-row discount" id="review-discount-row" style="display:none"><span>Descuento</span><strong id="review-discount">-$0</strong></div>
+          <div class="review-total-row"><span>Envío (según zona)</span><strong id="review-shipping">$0</strong></div>
+          <div class="review-total-row final"><span>TOTAL FINAL</span><strong id="review-total">$0</strong></div>
+        </div>
+      </div>
+
+    </div>
     <!-- PASO 2: FORMULARIO -->
     <div class="envio-form" id="envio-form">
       <p class="form-title">📍 Datos de envío</p>
+      <div id="dsok-saved-banner" hidden>✓ Recuperamos tus datos de este navegador. Revisalos antes de confirmar.<br><button type="button" id="dsok-forget">Olvidar mis datos</button></div>
 
       <div class="form-group">
         <label class="form-label">Nombre completo <span class="form-required">*</span></label>
@@ -2191,6 +2245,8 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
         <label class="form-label">Aclaraciones</label>
         <input class="form-input" id="f-aclaraciones" type="text" placeholder="Opcional: piso, departamento, referencias...">
       </div>
+      <label id="dsok-remember-row"><input type="checkbox" id="dsok-remember"> <span>Recordar mis datos para futuras compras.</span></label>
+      <p id="dsok-remember-note">Opcional. Se guardan en este navegador por hasta 90 días. No lo actives en dispositivos compartidos.</p>
       <div class="checkout-inline-actions">
     <button class="wsp-btn" id="wsp-btn" onclick="irAConfirmacion()">
       REVISAR PEDIDO →
@@ -2203,39 +2259,11 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
     <div class="confirm-review" id="confirm-review">
       <div class="confirm-review-head">
         <div class="confirm-review-kicker">Último paso</div>
-        <h3 class="confirm-review-title">ESTÁS POR CONFIRMAR <span>TU PEDIDO</span></h3>
-        <p class="confirm-review-sub">Revisá que todo esté correcto. Una vez confirmado, lo preparamos para enviarlo.</p>
+        <h3 class="confirm-review-title">CONFIRMÁ <span>TU PEDIDO</span></h3>
+        <p class="confirm-review-sub">Revisá tus datos y el total antes de confirmar. Pagás al recibir.</p>
       </div>
 
-      <div class="review-card">
-        <div class="review-card-head">
-          <span class="review-card-title" id="review-products-title">PRODUCTOS</span>
-          <button class="review-edit" type="button" onclick="volverCarrito()">Editar</button>
-        </div>
-        <div class="review-products" id="review-products"></div>
-        <div class="review-totals">
-          <div class="review-total-row"><span>Subtotal</span><strong id="review-subtotal">$0</strong></div>
-          <div class="review-total-row discount" id="review-discount-row" style="display:none"><span>Descuento</span><strong id="review-discount">-$0</strong></div>
-          <div class="review-total-row"><span>Envío</span><strong id="review-shipping">$0</strong></div>
-          <div class="review-total-row final"><span>TOTAL FINAL</span><strong id="review-total">$0</strong></div>
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div class="review-card-head">
-          <span class="review-card-title">DATOS DE ENTREGA</span>
-          <button class="review-edit" type="button" onclick="volverDatosDesdeConfirmacion()">Editar</button>
-        </div>
-        <div class="review-delivery-row">
-          <div class="review-delivery-icon">👤</div>
-          <div><div class="review-delivery-label">Nombre</div><div class="review-delivery-value" id="review-name">—</div></div>
-        </div>
-        <div class="review-delivery-row">
-          <div class="review-delivery-icon">📍</div>
-          <div><div class="review-delivery-label">Dirección</div><div class="review-delivery-value" id="review-address">—</div></div>
-        </div>
-      </div>
-
+      <div hidden><span id="review-name"></span><span id="review-address"></span></div>
       <div class="review-trust">
         <div class="review-trust-item"><b>💵</b><span>Pagás al recibir</span></div>
         <div class="review-trust-item"><b>🔒</b><span>Compra segura</span></div>
@@ -2295,7 +2323,7 @@ body.dsok-input-focused .checkout-benefits{display:none!important;}
         <div class="totales-mini-total" id="total-main">$8.500</div>
       </div>
 
-      <button class="btn-continuar" id="btn-continuar" onclick="irAEnvio()" disabled>CONTINUAR PEDIDO →</button>
+      <button class="btn-continuar" id="btn-continuar" onclick="irAEnvio()" disabled>FINALIZAR COMPRA →</button>
     </div>
     <button class="add-more-btn" id="btn-add-more" onclick="irAProductosDesdeCarrito()">AGREGAR ALGO MÁS 🔥</button>
     <p id="nota-pago" style="font-size:11px; color:#666; text-align:center; margin-bottom:6px; display:none;">Sin adelanto · Pagás cuando llega 🔐</p>
@@ -3258,11 +3286,18 @@ function cardHTML(p, i) {
           ${tallesVisibles}
           <button class="add-btn" data-add-idx="${i}" ${agotado?'disabled':''}
             onclick="agregar(${i},'${p.nombre.replace(/'/g,"\\'")}',${p.precio},'${p.foto}','${p.emoji}','${sinTalle?'Único':''}','${String(p.categoria||'').replace(/'/g,"\\'")}')">
-            ${agotado?'SIN STOCK':'QUIERO ESTE →'}
+            ${agotado?'SIN STOCK':'AGREGAR AL CARRITO'}
           </button>
+          <button type="button" class="dsok-express-btn" ${agotado?'disabled':''} onclick="dsokCompraExpress(${i})">COMPRAR AHORA ⚡</button>
         </div>
       </div>
     </div>`;
+}
+
+function dsokCompraExpress(i){
+  const p=getFiltrados()[i];
+  if(!p || !p.stock) return;
+  agregar(i,p.nombre,p.precio,p.foto,p.emoji,p.talles.length===1&&p.talles[0].toLowerCase()==='único'?'Único':'',p.categoria,true);
 }
 
 function seleccionarTalle(i, talle, btn) {
@@ -3590,6 +3625,7 @@ function cerrarDrawerYSeguir(){
   const overlayEl = document.getElementById('overlay');
   drawerEl.classList.remove('open');
   overlayEl.classList.remove('open');
+  if(paso!==1&&!pedidoEnProceso)volverCarrito();
 }
 
 function openCartAfterAdd(nombreProducto){
@@ -3623,7 +3659,9 @@ function mostrarFeedbackAgregado(nombreProducto, categoria){
   toast(msg);
 }
 
-function agregar(i, nombre, precio, foto, emoji, talleFixed, categoria) {
+function agregar(i, nombre, precio, foto, emoji, talleFixed, categoria, express=false) {
+  if(pedidoEnProceso) return;
+  if(paso!==1) volverCarrito();
   const wrap = document.getElementById('talles-'+i);
   const talle = talleFixed || (wrap ? wrap.dataset.selected : '') || '';
   if(!talle){
@@ -3643,7 +3681,7 @@ function agregar(i, nombre, precio, foto, emoji, talleFixed, categoria) {
     btn.style.background = '#1a9e47';
     btn.style.color = '#fff';
     btn.style.borderColor = '#1a9e47';
-    setTimeout(()=>{ btn.textContent = 'QUIERO ESTE →'; btn.style.background = ''; btn.style.color=''; btn.style.borderColor=''; }, 1600);
+    setTimeout(()=>{ btn.textContent = 'AGREGAR AL CARRITO'; btn.style.background = ''; btn.style.color=''; btn.style.borderColor=''; }, 1600);
   }
   if(typeof fbq!=='undefined') fbq('trackSingle',window.DSOK_META_PIXEL_ID,'AddToCart',{content_name:nombre,content_ids:[nombre],content_type:'product',value:Number(precio),currency:'ARS'},{eventID:'atc-'+nombre.replace(/\s/g,'')+'-'+Date.now()});
   if(typeof gtag!=='undefined') gtag('event','add_to_cart',{
@@ -3651,6 +3689,7 @@ function agregar(i, nombre, precio, foto, emoji, talleFixed, categoria) {
     value:Number(precio),
     items:[{item_name:nombre,item_category:categoria||'',item_variant:talle,price:Number(precio),quantity:1}]
   });
+  if(express){openDrawer();irAEnvioReal();}
 }
 
 function quitar(uid) {
@@ -3721,6 +3760,8 @@ function actualizarUI() {
     }
   }
 
+  dsokRenderRecs_();
+  if(paso===2){renderConfirmacionPedido();}
   const el = document.getElementById('drawer-items');
   const countBadge = document.getElementById('drawer-title-count');
   if (carrito.length) { countBadge.style.display='inline'; countBadge.textContent=carrito.length === 1 ? '1 item' : carrito.length+' items'; }
@@ -3747,43 +3788,55 @@ function actualizarUI() {
     </div>`).join('');
 }
 
-function irAEnvio() {
-  const recomendados = todos.filter(p => p.agregar && p.stock && !carrito.some(c => c.nombre === p.nombre));
-  const puedeUpsell = carrito.length === 1 && recomendados.length > 0 && !window._upsellYaMostrado;
-  if (puedeUpsell) {
-    window._upsellYaMostrado = true;
-    mostrarUpsell(recomendados.slice(0,8));
-  } else {
-    irAEnvioReal();
-  }
+function irAEnvio(){ if(carrito.length&&!pedidoEnProceso) irAEnvioReal(); }
+
+// GA4 — diagnóstico de checkout (sin datos personales ni cambios de compra).
+// Una vez por composición del carrito durante la carga de la página.
+const dsokCheckoutGa4Sent = new Set();
+function dsokCheckoutGa4_(eventName){
+  try {
+    if(dsokEsModoTest() || typeof gtag !== 'function' || !carrito.length) return;
+    const key = eventName + ':' + JSON.stringify(carrito.map(i=>[i.uid,i.nombre,i.talle,i.precio]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
+    if(dsokCheckoutGa4Sent.has(key)) return;
+    const calc = calcularTotalesCarrito();
+    gtag('event',eventName,{
+      currency:'ARS', value:Number(calc.subtotalConDescuento),
+      items:carrito.map(i=>({item_name:i.nombre,item_category:i.categoria||'',item_variant:i.talle,price:Number(i.precio),quantity:1}))
+    });
+    dsokCheckoutGa4Sent.add(key);
+  } catch(e) { console.warn('DSOK GA4 checkout:',e); }
+}
+function dsokMedirDatosEnvio_(){
+  try {
+    if(paso===2 && document.getElementById('drawer').classList.contains('open') &&
+       document.getElementById('envio-form').classList.contains('visible') && validarForm()){
+      dsokCheckoutGa4_('shipping_info_completed');
+    }
+  } catch(e) { console.warn('DSOK GA4 datos:',e); }
+}
+const dsokEnvioMedicionForm = document.getElementById('envio-form');
+if(dsokEnvioMedicionForm){
+  ['input','change'].forEach(tipo=>dsokEnvioMedicionForm.addEventListener(tipo,dsokMedirDatosEnvio_));
 }
 
-function irAEnvioReal() {
-  paso = 2;
+function irAEnvioReal(){
+  if(!carrito.length||pedidoEnProceso)return;
+  if(dsokCampoCheckout_(document.activeElement))document.activeElement.blur();
+  paso=2;
+  const drawer=document.getElementById('drawer');
+  drawer.classList.add('dsok-one-page');
   document.body.classList.add('dsok-step-envio');
-  document.body.classList.remove('dsok-input-focused');
-  document.getElementById('drawer-items').style.display = 'none';
-  document.getElementById('confirm-review').classList.remove('visible');
+  document.getElementById('drawer-items').style.display='none';
   document.getElementById('envio-form').classList.add('visible');
-  document.getElementById('btn-continuar').style.display = 'none';
-  document.getElementById('btn-volver').style.display = 'block';
-  document.getElementById('wsp-btn').style.display = 'flex';
-  document.getElementById('wsp-btn').textContent = 'REVISAR Y CONFIRMAR PEDIDO →';
-  const wspNote = document.getElementById('wsp-note');
-  if(wspNote) wspNote.style.display = 'block';
-  const totalsRow = document.getElementById('footer-totales-row');
-  if(totalsRow) totalsRow.style.display = 'flex';
-  document.getElementById('drawer-title').textContent = 'Datos de envío';
-  document.getElementById('step1').classList.remove('active');
-  document.getElementById('step1').classList.add('done');
-  document.getElementById('step2').classList.add('active');
-  document.getElementById('step3').classList.remove('active');
-  document.getElementById('wsp-confianza').style.display = 'none';
-  document.getElementById('nota-pago').style.display = 'none';
-  document.getElementById('cart-helper-card').style.display = 'none';
-  document.getElementById('cart-summary-box').style.display = 'none';
-  document.getElementById('btn-add-more').style.display = 'none';
-  document.getElementById('btn-seguir').style.display = 'none';
+  document.getElementById('confirm-review').classList.add('visible');
+  document.getElementById('confirm-review-btn').classList.add('visible');
+  document.getElementById('drawer-title').textContent='Finalizá tu compra';
+  document.getElementById('btn-seguir').style.display='block';
+  document.getElementById('dsok-order-detail').open=false;
+  dsokRecuperarDatos_();
+  resetConfirmacionEscrita();
+  renderConfirmacionPedido();
+  dsokRenderRecs_();
   const calcCheckout=calcularTotalesCarrito();
   if(typeof fbq!=='undefined'){fbq('trackSingle',window.DSOK_META_PIXEL_ID,'InitiateCheckout',{value:Number(calcCheckout.subtotalConDescuento),currency:'ARS',num_items:carrito.length,content_ids:carrito.map(i=>i.nombre),content_type:'product'},{eventID:'ic-'+Date.now()});}
   if(typeof gtag!=='undefined'){
@@ -3794,12 +3847,10 @@ function irAEnvioReal() {
       items:carrito.map(i=>({item_name:i.nombre,item_category:i.categoria||'',item_variant:i.talle,price:Number(i.precio),quantity:1}))
     });
   }
-  // Mostramos el formulario completo primero.
-  // No hacemos autofocus: en iPhone eso abría el teclado inmediatamente y tapaba la pantalla.
-  setTimeout(() => {
-    const body = document.getElementById('drawer')?.querySelector('.drawer-body');
-    if(body) body.scrollTop = 0;
-  }, 100);
+  dsokMedirDatosEnvio_();
+  drawer.querySelector('.drawer-body').scrollTop=0;
+  dsokActualizarViewportCheckout();
+  requestAnimationFrame(dsokMedirVistaConfirmacion_);
 }
 
 function mostrarUpsell(prods) {
@@ -3957,96 +4008,25 @@ function actualizarBotonConfirmacion(){
   const btn = document.getElementById('confirm-review-btn');
   const calc = calcularTotalesCarrito();
   if(!btn) return;
-  btn.disabled = !carrito.length || pedidoEnProceso || !confirmacionPedidoValida();
+  btn.disabled = !carrito.length || pedidoEnProceso || !validarForm() || !confirmacionPedidoValida();
   const txt = document.getElementById('confirm-review-btn-text');
   if(txt) txt.textContent = 'CONFIRMAR PEDIDO — $'+calc.total.toLocaleString('es-AR');
 }
 
 function irAConfirmacion(){
-  if(!validarForm()){
-    toast('⚠️ Completá todos los campos obligatorios');
-    return;
-  }
-
-  if(dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
-  document.body.classList.remove('dsok-step-envio','dsok-input-focused');
-  paso = 3;
-  document.getElementById('envio-form').classList.remove('visible');
-  document.getElementById('confirm-review').classList.add('visible');
-  document.getElementById('drawer-title').textContent = 'Confirmá tu pedido';
-
-  document.getElementById('step1').classList.remove('active');
-  document.getElementById('step1').classList.add('done');
-  document.getElementById('step2').classList.remove('active');
-  document.getElementById('step2').classList.add('done');
-  document.getElementById('step3').classList.add('active');
-
-  document.getElementById('wsp-btn').style.display = 'none';
-  document.getElementById('btn-volver').style.display = 'none';
-  document.getElementById('btn-continuar').style.display = 'none';
-  document.getElementById('btn-add-more').style.display = 'none';
-  document.getElementById('btn-seguir').style.display = 'block';
-  const confirmFooterBtn = document.getElementById('confirm-review-btn');
-  if(confirmFooterBtn) confirmFooterBtn.classList.add('visible');
-  document.getElementById('wsp-confianza').style.display = 'none';
-  document.getElementById('nota-pago').style.display = 'none';
-  const wspNote = document.getElementById('wsp-note');
-  if(wspNote) wspNote.style.display = 'none';
-  const totalsRow = document.getElementById('footer-totales-row');
-  if(totalsRow) totalsRow.style.display = 'none';
-  const benefits = document.getElementById('checkout-benefits');
-  if(benefits) benefits.style.display = 'none';
-
-  resetConfirmacionEscrita();
-  renderConfirmacionPedido();
-  setTimeout(()=>{
-    const input = document.getElementById('confirm-word-input');
-    if(input){
-      input.setAttribute('dir','ltr');
-      input.style.direction='ltr';
-      input.style.textAlign='left';
-      input.style.unicodeBidi='plaintext';
-    }
-    const body = document.getElementById('drawer')?.querySelector('.drawer-body');
-    if(body) body.scrollTop = 0;
-  },50);
+  if(!validarForm()){toast('⚠️ Completá todos los campos obligatorios');return;}
+  document.getElementById('confirm-word-box').scrollIntoView({block:'start'});
+  dsokMedirDatosEnvio_(); dsokMedirVistaConfirmacion_();
 }
 
 function volverDatosDesdeConfirmacion(){
-  if(dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
-  document.body.classList.add('dsok-step-envio');
-  document.body.classList.remove('dsok-input-focused');
-  paso = 2;
-  document.getElementById('confirm-review').classList.remove('visible');
-  document.getElementById('envio-form').classList.add('visible');
-  document.getElementById('drawer-title').textContent = 'Datos de envío';
-
-  document.getElementById('step1').classList.remove('active');
-  document.getElementById('step1').classList.add('done');
-  document.getElementById('step2').classList.remove('done');
-  document.getElementById('step2').classList.add('active');
-  document.getElementById('step3').classList.remove('active');
-
-  document.getElementById('wsp-btn').style.display = 'flex';
-  document.getElementById('btn-volver').style.display = 'block';
-  document.getElementById('wsp-confianza').style.display = 'block';
-  const wspNote = document.getElementById('wsp-note');
-  if(wspNote) wspNote.style.display = 'block';
-  const totalsRow = document.getElementById('footer-totales-row');
-  if(totalsRow) totalsRow.style.display = 'flex';
-  const benefits = document.getElementById('checkout-benefits');
-  if(benefits) benefits.style.display = 'grid';
-
-  const confirmFooterBtn = document.getElementById('confirm-review-btn');
-  if(confirmFooterBtn) confirmFooterBtn.classList.remove('visible');
-  actualizarBotonConfirmacion();
-  setTimeout(()=>{
-    const body = document.getElementById('drawer')?.querySelector('.drawer-body');
-    if(body) body.scrollTop = 0;
-  },50);
+  document.getElementById('envio-form').scrollIntoView({block:'start'});
 }
 
 function volverCarrito() {
+  if(pedidoEnProceso)return;
+  document.getElementById('drawer').classList.remove('dsok-one-page');
+  resetConfirmacionEscrita();
   if(dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
   document.body.classList.remove('dsok-step-envio','dsok-input-focused');
   paso = 1;
@@ -4078,6 +4058,8 @@ function volverCarrito() {
     document.getElementById('btn-add-more').style.display = 'block';
     document.getElementById('btn-seguir').style.display = carrito.length ? 'block' : 'none';
   }
+  actualizarUI();
+  document.querySelector('#drawer .drawer-body').scrollTop=0;
 }
 
 function validarForm() {
@@ -4089,6 +4071,7 @@ function validarForm() {
 }
 
 async function confirmarPedido() {
+  if(!carrito.length || paso!==2) return;
   if (!validarForm()) {
     toast('⚠️ Completá todos los campos obligatorios');
     return;
@@ -4105,6 +4088,10 @@ async function confirmarPedido() {
   }
 
   if (pedidoEnProceso) return;
+  dsokMedirDatosEnvio_();
+  dsokCheckoutGa4_('view_order_confirmation');
+  dsokGuardarDatos_();
+  if(dsokCampoCheckout_(document.activeElement))document.activeElement.blur();
   pedidoEnProceso = true;
   const btnConfirmar = document.getElementById('confirm-review-btn');
   if(btnConfirmar) btnConfirmar.disabled = true;
@@ -4154,6 +4141,8 @@ async function confirmarPedido() {
   document.getElementById('envio-form').classList.remove('visible');
   document.getElementById('confirm-review').classList.remove('visible');
   document.getElementById('enviando').classList.add('visible');
+  document.getElementById('dsok-order-top').style.display='none';
+  document.querySelector('#drawer .drawer-body').scrollTop=0;
   document.getElementById('btn-volver').style.display = 'none';
   document.getElementById('wsp-btn').style.display = 'none';
   const confirmFooterBtn = document.getElementById('confirm-review-btn');
@@ -4335,7 +4324,9 @@ function toggleDrawer() {
   if(!opening && dsokCampoCheckout_(document.activeElement)) document.activeElement.blur();
   drawerEl.classList.toggle('open');
   document.getElementById('overlay').classList.toggle('open');
+  if(!opening && paso!==1 && !pedidoEnProceso)volverCarrito();
   actualizarUI();
+  if(opening) dsokMedirDatosEnvio_();
   if(opening && carrito.length && typeof gtag!=='undefined'){
     const subGA=carrito.reduce((s,i)=>s+i.precio,0);
     gtag('event','view_cart',{
@@ -4497,6 +4488,8 @@ async function initAutocomplete() {
                 const localidad = comps.find(c=>c.types.includes('locality'));
                 const partido = comps.find(c=>c.types.includes('administrative_area_level_2'));
                 if(fLoc) fLoc.value = barrio?.longText || localidad?.longText || partido?.longText || '';
+                dsokMedirDatosEnvio_();
+                actualizarBotonConfirmacion();
                 hint.textContent = defaultHint;
               } catch(err) {
                 if(selection === generation) hint.textContent = 'Dirección seleccionada. Completá la localidad manualmente.';
@@ -4570,7 +4563,88 @@ document.addEventListener('focusin',()=>{dsokActualizarViewportCheckout();reques
 document.addEventListener('focusout',()=>{setTimeout(dsokActualizarViewportCheckout,0);});
 dsokActualizarViewportCheckout();
 
-init();
+
+/* DSOK: datos voluntarios, recomendaciones opcionales y medición de una pantalla. */
+const DSOK_REMEMBER_KEY='dsok_delivery_remember_v1';
+const DSOK_REMEMBER_FIELDS=['f-nombre','f-instagram','f-telefono','f-zona','f-direccion','f-localidad'];
+let dsokRememberLoaded=false;
+function dsokLeerDatos_(){
+  try{const raw=JSON.parse(localStorage.getItem(DSOK_REMEMBER_KEY)||'null');
+    if(raw && Number(raw.expires)>Date.now() && raw.fields && typeof raw.fields==='object')return raw.fields;
+    localStorage.removeItem(DSOK_REMEMBER_KEY);
+  }catch(e){}
+  return null;
+}
+function dsokRecuperarDatos_(){
+  if(dsokRememberLoaded)return;
+  dsokRememberLoaded=true;
+  const saved=dsokLeerDatos_();
+  if(!saved)return;
+  DSOK_REMEMBER_FIELDS.forEach(id=>{const el=document.getElementById(id);if(!el.value && typeof saved[id]==='string')el.value=saved[id];});
+  document.getElementById('dsok-remember').checked=true;
+  document.getElementById('dsok-saved-banner').hidden=false;
+}
+function dsokBorrarDatos_(clearFields){
+  try{localStorage.removeItem(DSOK_REMEMBER_KEY);}catch(e){}
+  document.getElementById('dsok-saved-banner').hidden=true;
+  document.getElementById('dsok-remember').checked=false;
+  if(clearFields){
+    DSOK_REMEMBER_FIELDS.forEach(id=>document.getElementById(id).value='');
+    document.getElementById('f-aclaraciones').value='';
+    const list=document.getElementById('autocomplete-list');list.replaceChildren();list.style.display='none';
+    resetConfirmacionEscrita(); actualizarUI();
+  }
+}
+function dsokGuardarDatos_(){
+  if(!document.getElementById('dsok-remember').checked){dsokBorrarDatos_(false);return;}
+  if(dsokEsModoTest())return;
+  try{const fields={}; DSOK_REMEMBER_FIELDS.forEach(id=>fields[id]=document.getElementById(id).value.trim());
+    localStorage.setItem(DSOK_REMEMBER_KEY,JSON.stringify({expires:Date.now()+90*86400000,fields}));
+  }catch(e){console.warn('DSOK: no se pudieron recordar los datos en este navegador');}
+}
+function dsokMedirVistaConfirmacion_(){
+  const drawer=document.getElementById('drawer'), box=document.getElementById('confirm-word-box');
+  if(paso!==2||!drawer.classList.contains('open')||!box.getClientRects().length)return;
+  const a=box.getBoundingClientRect(),b=drawer.querySelector('.drawer-body').getBoundingClientRect();
+  if(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>=24)dsokCheckoutGa4_('view_order_confirmation');
+}
+function dsokRenderRecs_(){
+  const section=document.getElementById('dsok-cart-recs'), track=document.getElementById('dsok-cart-recs-track');
+  if(!section||!track)return;
+  const groups=calcularTotalesCarrito().detalle.filter(g=>categoriaConPromo(g.categoria)&&g.items.length<3);
+  const group=obtenerGrupoPrioritario(groups);
+  if(paso!==1||!carrito.length||!group){section.style.display='none';track.replaceChildren();return;}
+  const prods=todos.filter(p=>p.stock&&p.categoria===group.categoria&&p.talles?.length&&!carrito.some(c=>c.nombre===p.nombre)).sort((a,b)=>Number(b.agregar)-Number(a.agregar)).slice(0,6);
+  if(!prods.length){section.style.display='none';track.replaceChildren();return;}
+  section.style.display='block';track.replaceChildren();
+  prods.forEach(p=>{
+    const card=document.createElement('div');card.className='upsell-card';
+    const img=document.createElement('div');img.className='upsell-img';
+    if(p.foto){const photo=document.createElement('img');photo.src=p.foto;photo.alt=p.nombre;photo.loading='lazy';photo.onerror=()=>{img.textContent=p.emoji||'👕';};img.append(photo);}else img.textContent=p.emoji||'👕';
+    const name=document.createElement('p');name.className='upsell-name';name.textContent=p.nombre;
+    const price=document.createElement('p');price.className='upsell-price';price.textContent='$'+p.precio.toLocaleString('es-AR');
+    const controls=document.createElement('div');controls.className='upsell-controls';
+    const sel=document.createElement('select');sel.className='upsell-sel';sel.setAttribute('aria-label','Talle de '+p.nombre);
+    sel.add(new Option('Talle',''));p.talles.forEach(t=>sel.add(new Option(t,t)));if(p.talles.length===1)sel.value=p.talles[0];
+    const btn=document.createElement('button');btn.type='button';btn.className='upsell-add';btn.textContent='+ Agregar';
+    btn.onclick=()=>{if(pedidoEnProceso||paso!==1)return;const talle=sel.value;if(!talle){toast('📏 Elegí un talle antes de agregar');return;}
+      carrito.push({nombre:p.nombre,precio:p.precio,foto:p.foto,emoji:p.emoji,talle,categoria:p.categoria||'',uid:Date.now()+Math.random()});
+      registrarVistoProducto(p.nombre);
+      if(typeof fbq==='function')fbq('trackSingle',window.DSOK_META_PIXEL_ID,'AddToCart',{content_name:p.nombre,content_ids:[p.nombre],content_type:'product',value:Number(p.precio),currency:'ARS'},{eventID:'atc-'+Date.now()+'-'+Math.random()});
+      if(typeof gtag==='function')gtag('event','add_to_cart',{currency:'ARS',value:Number(p.precio),items:[{item_name:p.nombre,item_category:p.categoria,item_variant:talle,price:Number(p.precio),quantity:1}]});
+      actualizarUI();mostrarFeedbackAgregado(p.nombre,p.categoria);
+    };
+    controls.append(sel,btn);card.append(img,name,price,controls);track.append(card);
+  });
+}
+document.getElementById('dsok-forget').addEventListener('click',()=>dsokBorrarDatos_(true));
+document.getElementById('dsok-remember').addEventListener('change',e=>{if(!e.target.checked)dsokBorrarDatos_(false);});
+['input','change'].forEach(type=>document.getElementById('envio-form').addEventListener(type,()=>{if(paso===2){actualizarBotonConfirmacion();dsokMedirVistaConfirmacion_();}}));
+document.querySelector('#drawer .drawer-body').addEventListener('scroll',dsokMedirVistaConfirmacion_,{passive:true});
+window.visualViewport?.addEventListener('resize',dsokMedirVistaConfirmacion_,{passive:true});
+// El autocompletado de Places cambia los valores por código: revalidamos también ahí.
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 </script>
 
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDg7dfZ-AeeJabfxMPtWcs1ae028QIajGg&loading=async&libraries=places&language=es&region=AR&callback=initAutocomplete"
@@ -4613,7 +4687,7 @@ function initCarousel(){
     }else if(p.talles&&p.talles.length){
       tallesHtml='<div class="hc-talles-visible" id="htalles-'+i+'" data-selected="">'+p.talles.map(function(t){var safe=String(t).replace(/'/g,"\\'");return'<button type="button" class="hc-talle-chip" onclick="hcSeleccionarTalle('+i+',\''+safe+'\',this)">'+t+'</button>';}).join('')+'</div>';
     }
-    var btnWsp=p.stock!==false?'<button class="hc-wsp-btn" data-hc-idx="'+i+'" onclick="hcPedir('+i+')">QUIERO ESTE →</button>':'<button class="hc-wsp-btn" disabled style="opacity:.4">SIN STOCK</button>';
+    var btnWsp=p.stock!==false?'<button class="hc-wsp-btn" data-hc-idx="'+i+'" onclick="hcPedir('+i+')">AGREGAR AL CARRITO</button>':'<button class="hc-wsp-btn" disabled style="opacity:.4">SIN STOCK</button>';
     card.innerHTML='<div class="hc-card-img">'+imgHtml+'</div>'
       +'<div class="hc-card-body">'
         +badgeHtml
@@ -4622,7 +4696,7 @@ function initCarousel(){
         +'<div class="hc-product-review"><span class="hc-product-stars">★★★★★</span><span class="hc-product-rating">'+(Number(p.rating)||4.9).toFixed(1)+'</span>'+(p.reviews?'<span class="hc-product-review-count">('+p.reviews+')</span>':'')+'</div>'
         +'<div class="hc-price-row">'+(p.precio?'<div class="hc-card-price">$'+p.precio.toLocaleString('es-AR')+'</div>':'')+((p.precioAnterior||0)>p.precio?'<span class="hc-old-price">$'+p.precioAnterior.toLocaleString('es-AR')+'</span>':'')+'</div>'
         +'<button type="button" class="quick-size-guide hc-quick-size-guide" onclick="event.stopPropagation();abrirTalles(\''+guiaSugeridaProducto(p)+'\')">📏 GUÍA DE TALLES</button>'
-        +'<div class="hc-card-controls">'+tallesHtml+btnWsp+'</div>'
+        +'<div class="hc-card-controls">'+tallesHtml+btnWsp+(p.stock?'<button type="button" class="dsok-express-btn" onclick="hcPedir('+i+',true)">COMPRAR AHORA ⚡</button>':'')+'</div>'
       +'</div>';
     track.appendChild(card);
   });
@@ -4681,9 +4755,11 @@ function hcSeleccionarTalle(i,talle,btn){
   wrap.querySelectorAll('.hc-talle-chip').forEach(function(b){b.classList.remove('selected');});
   if(btn)btn.classList.add('selected');
 }
-function hcPedir(i){
+function hcPedir(i,express=false){
+  if(pedidoEnProceso)return;
+  if(paso!==1)volverCarrito();
   var p=hcProds[i];
-  if(!p)return;
+  if(!p || !p.stock)return;
   var wrap=document.getElementById('htalles-'+i);
   var talle=wrap?wrap.dataset.selected:'';
   if(!talle){
@@ -4700,7 +4776,7 @@ function hcPedir(i){
     btn.style.background='#1a9e47';
     btn.style.color='#fff';
     btn.style.borderColor='#1a9e47';
-    setTimeout(function(){btn.textContent='QUIERO ESTE →';btn.style.background='';btn.style.color='';btn.style.borderColor='';},1600);
+    setTimeout(function(){btn.textContent='AGREGAR AL CARRITO';btn.style.background='';btn.style.color='';btn.style.borderColor='';},1600);
   }
   if(typeof fbq!=='undefined') fbq('trackSingle',window.DSOK_META_PIXEL_ID,'AddToCart',{content_name:p.nombre,value:Number(p.precio),currency:'ARS'},{eventID:'atc-'+p.nombre.replace(/\s/g,'')+'-'+Date.now()});
   if(typeof gtag!=='undefined') gtag('event','add_to_cart',{
@@ -4708,6 +4784,7 @@ function hcPedir(i){
     value:Number(p.precio),
     items:[{item_name:p.nombre,item_category:p.categoria||'',item_variant:talle,price:Number(p.precio),quantity:1}]
   });
+  if(express){openDrawer();irAEnvioReal();}
 }
 
 function hcTouchInit(){
